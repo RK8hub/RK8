@@ -1,0 +1,43 @@
+<body>
+    <section class="hero">
+        <img class="logo" src="/logo.svg" alt="Logo de RK8" />
+        <h1>Bienvenido</h1>
+        <span
+            >Estamos trabajando para brindarte la <strong>mejor</strong> experiencia.</span
+        >
+    </section>
+</body>
+
+<style>
+    @import "tailwindcss";
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .logo {
+        @apply w-40 mb-10;
+    }
+    h1 {
+        @apply text-4xl font-semibold mb-8;
+    }
+
+    span {
+        @apply text-sm bg-black/25 p-2 font-mono text-center;
+    }
+
+    body {
+        color: white;
+        background-color: black;
+    }
+
+    .hero {
+        @apply flex flex-col bg-cover justify-center items-center;
+        min-height: 100vh;
+
+        background-image:
+            linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+            url("/background.webp");
+    }
+</style>
