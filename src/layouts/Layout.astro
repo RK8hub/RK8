@@ -1,5 +1,19 @@
 ---
 import "../styles/global.css";
+
+interface Props {
+    title?: string;
+    description?: string;
+    noIndex?: boolean;
+}
+
+const {
+    title = "RK8",
+    description = "RK8: desarrollo de software, aplicaciones y proyectos digitales.",
+    noIndex = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!doctype html>
@@ -10,7 +24,10 @@ import "../styles/global.css";
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="icon" href="/favicon.ico" />
         <meta name="generator" content={Astro.generator} />
-        <title>RK8</title>
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        {noIndex && <meta name="robots" content="noindex, follow" />}
+        <link rel="canonical" href={canonical} />
     </head>
     <body>
         <slot />
