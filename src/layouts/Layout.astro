@@ -27,7 +27,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
         <title>{title}</title>
         <meta name="description" content={description} />
         {noIndex && <meta name="robots" content="noindex, follow" />}
-        <link rel="canonical" href={canonical} />
+        {!noIndex && <link rel="canonical" href={canonical} />}
     </head>
     <body>
         <slot />
