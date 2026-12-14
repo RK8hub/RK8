@@ -1,11 +1,204 @@
 ---
-import Work from "../components/work.astro";
 import Layout from "../layouts/Layout.astro";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const projects = [
+  {
+    name: "EquipTracker",
+    tag: "Aplicación web",
+    desc: "Control de inventario de TI: equipos, operadores, asignaciones e incidencias.",
+    href: "https://equiptracker.rk8.dev",
+  },
+  {
+    name: "PinoleroPrints",
+    tag: "Sitio comercial",
+    desc: "Diseño, sublimación e impresión personalizada para empresas.",
+    href: "https://pinoleroprints.rk8.dev",
+  },
+  {
+    name: "Portafolio",
+    tag: "Portafolio",
+    desc: "Proyectos y trabajos de desarrollo de Raúl Aguilar.",
+    href: "https://raul-aguilar.rk8.dev",
+  },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "RK8",
+  url: "https://rk8.dev",
+  logo: "https://rk8.dev/logo.svg",
+  description:
+    "Estudio de desarrollo de software: aplicaciones web, herramientas de gestión y sitios para empresas.",
+};
 ---
 
-<Layout>
-    <Work />
+<Layout
+  title="RK8 — Desarrollo de software"
+  description="RK8 es un estudio de desarrollo de software. Creamos aplicaciones web, herramientas de gestión y sitios para empresas."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <section class="hero">
+    <img class="logo" src="/logo.svg" alt="Logo de RK8" />
+    <h1>Software que resuelve problemas reales</h1>
+    <p class="lead">
+      RK8 es un estudio de desarrollo de software. Creamos aplicaciones web,
+      herramientas de gestión y sitios para empresas.
+    </p>
+    <div class="actions">
+      <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+      <a href="https://raul-aguilar.rk8.dev" class="btn btn-ghost">Portafolio</a>
+    </div>
+  </section>
+
+  <section id="proyectos" class="projects">
+    <h2>Proyectos</h2>
+    <p class="sub">Productos que construimos y mantenemos bajo rk8.dev.</p>
+    <div class="grid">
+      {
+        projects.map((p) => (
+          <a href={p.href} class="card">
+            <span class="tag">{p.tag}</span>
+            <h3>{p.name}</h3>
+            <p class="desc">{p.desc}</p>
+            <span class="host">{new URL(p.href).host} →</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <footer class="footer">
+    © {new Date().getFullYear()} RK8 · rk8.dev
+  </footer>
 </Layout>
+
+<style>
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    min-height: 72vh;
+    padding: 4rem 1.5rem;
+    text-align: center;
+    color: white;
+    background-image:
+      linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+      url("/background.webp");
+    background-size: cover;
+    background-position: center;
+  }
+  .logo {
+    width: 8rem;
+  }
+  .hero h1 {
+    max-width: 40rem;
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+  .lead {
+    max-width: 34rem;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+  }
+  .btn {
+    border-radius: 0.5rem;
+    padding: 0.65rem 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: opacity 0.15s ease;
+  }
+  .btn:hover {
+    opacity: 0.85;
+  }
+  .btn-primary {
+    background: white;
+    color: black;
+  }
+  .btn-ghost {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+  }
+
+  .projects {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+  }
+  .projects h2 {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 600;
+  }
+  .sub {
+    margin: 0.5rem 0 2rem;
+    color: rgba(0, 0, 0, 0.55);
+  }
+  .grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.25rem;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 0.75rem;
+    color: inherit;
+    text-decoration: none;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+  .card:hover {
+    border-color: rgba(0, 0, 0, 0.3);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+  .tag {
+    font-family: ui-monospace, monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: rgba(0, 0, 0, 0.4);
+  }
+  .card h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .card:hover h3 {
+    text-decoration: underline;
+  }
+  .desc {
+    margin: 0;
+    font-size: 0.9rem;
+    color: rgba(0, 0, 0, 0.6);
+  }
+  .host {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: rgba(0, 0, 0, 0.4);
+  }
+
+  .footer {
+    padding: 2rem 1.5rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(0, 0, 0, 0.5);
+  }
+</style>
